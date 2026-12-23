@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>二手书市场 · 口语检索</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="market">
+  <nav><div class="wrap">
+    <div class="brand"><i>书</i>校园二手书交易助手</div>
+    <div class="links">
+      <a href="/">首页</a><a href="/market">市场</a><a href="/publish">发布</a>
+    </div>
+  </div></nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>二手书市场</h1>
+      <p>按平常说话的方式问：有没有高数上册，笔记少的，20 以内。</p>
+    </header>
+
+    <div class="card">
+      <div class="row">
+        <input id="question" placeholder="例：有没有高数上册，笔记少的，20 以内">
+        <button class="primary" id="search">检索</button>
+      </div>
+      <div class="chips">
+        <button>高数上册 笔记少</button>
+        <button>线性代数 20 以内</button>
+        <button>四级真题</button>
+      </div>
+      <p class="msg" id="search-msg"></p>
+      <div class="books" id="results"></div>
+    </div>
+
+    <p class="muted">检索只把提问解析成查询条件，再由数据库执行，模型不接触书目内容，避免编造。</p>
+    <footer>《人工智能导论》课程设计 · 高正艳 2026741135</footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

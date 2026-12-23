@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>发布一本书</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="publish">
+  <nav><div class="wrap">
+    <div class="brand"><i>书</i>校园二手书交易助手</div>
+    <div class="links">
+      <a href="/">首页</a><a href="/market">市场</a><a href="/publish">发布</a>
+    </div>
+  </div></nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>发布一本书</h1>
+      <p>按平常的说法写一句就行，系统负责拆成字段。</p>
+    </header>
+
+    <div class="card">
+      <h2>用一句话描述这本书</h2>
+      <textarea id="desc" placeholder="例：高数上册 第7版 同济 九成新 笔记不多 20出"></textarea>
+      <div class="row">
+        <input id="seller" placeholder="你的称呼（选填）">
+        <input id="contact" placeholder="联系方式（选填，脱敏展示）">
+      </div>
+      <div class="row">
+        <button class="primary" id="extract">AI 整理成字段</button>
+        <button id="demo">试试这句</button>
+        <button id="publish">确认发布</button>
+      </div>
+      <p class="msg" id="publish-msg"></p>
+      <div id="extracted"></div>
+    </div>
+
+    <div class="card">
+      <h2>字段说明</h2>
+      <table class="fields">
+        <tr><th>书名</th><td>必填，描述里没写会提示补充</td></tr>
+        <tr><th>成色</th><td>只能取 全新 / 九成新 / 八成新 / 有笔记 / 有划线</td></tr>
+        <tr><th>笔迹</th><td>无 / 少量 / 较多</td></tr>
+        <tr><th>价格</th><td>单位元；“20出”按 20 元处理，白送记为未标价</td></tr>
+      </table>
+      <p class="muted">整理引擎：{{ '大模型接口（%s）'|format(model) if has_model else '规则兜底（未配置 API_KEY）' }}。
+        生成内容标注“由 AI 整理”，请与卖家核实。</p>
+    </div>
+
+    <footer>《人工智能导论》课程设计 · 高正艳 2026741135</footer>
+  </div>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

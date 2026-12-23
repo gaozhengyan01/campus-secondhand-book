@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ book['title'] if book else '书目不存在' }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="book">
+  <nav><div class="wrap">
+    <div class="brand"><i>书</i>校园二手书交易助手</div>
+    <div class="links">
+      <a href="/">首页</a><a href="/market">市场</a><a href="/publish">发布</a>
+    </div>
+  </div></nav>
+
+  <div class="wrap">
+    {% if not book %}
+    <div class="card" style="margin-top:20px">
+      <h2>书目不存在</h2>
+      <p class="muted">可能已被下架，回 <a href="/market">市场</a> 看看别的。</p>
+    </div>
+    {% else %}
+    <header class="hero">
+      <h1>{{ book['title'] }}</h1>
+      <p>{{ book['condition'] or '成色未说明' }} · 笔迹{{ book['note'] or '未说明' }} ·
+        {{ book['edition'] or '—' }}版 · {{ book['publisher'] or '出版社未说明' }}</p>
+    </header>
+
+    <div class="card">
+      <table class="fields">
+        <tr><th>书名</th><td>{{ book['title'] }}</td></tr>
+        <tr><th>课程</th><td>{{ book['course'] or '未说明' }}</td></tr>
+        <tr><th>版次</th><td>{{ book['edition'] or '未说明' }}</td></tr>
+        <tr><th>出版社</th><td>{{ book['publisher'] or '未说明' }}</td></tr>
+        <tr><th>成色</th><td>{{ book['condition'] or '未说明' }}</td></tr>
+        <tr><th>笔迹</th><td>{{ book['note'] or '未说明' }}</td></tr>
+        <tr><th>附件</th><td>{{ book['attachment'] or '未说明' }}</td></tr>
+        <tr><th>价格</th><td>{{ ('%g 元'|format(book['price'])) if book['price'] is not none else '未说明' }}</td></tr>
+        <tr><th>卖家</th><td>{{ book['seller'] or '匿名' }}（联系方式成交后展示）</td></tr>
+      </table>
+      {% if book['raw'] %}
+      <p class="muted" style="margin-top:14px">卖家原话</p>
+      <div class="quote">“{{ book['raw'] }}”</div>
+      {% endif %}
+      <p class="muted" style="margin-top:10px">以上字段由 AI 从卖家描述中整理，请与卖家核实。</p>
+    </div>
+
+    <div class="card">
+      <h2>问一问这本书</h2>
+      <p class="muted">只根据上面的字段回答，字段里没有的会说“卖家未说明”。</p>
+      <div class="row">
+        <input id="ask-input" placeholder="例：答案册还在吗 / 有划线吗 / 能便宜点吗">
+        <button class="primary" id="ask">提问</button>
+      </div>
+      <div class="chips">
+        <button>有划线吗</button><button>答案册在吗</button><button>能便宜点吗</button>
+      </div>
+      <div class="answers" id="answers"></div>
+    </div>
+    {% endif %}
+
+    <footer>《人工智能导论》课程设计 · 高正艳 2026741135</footer>
+  </div>
+  {% if book %}<script>window.BOOK_ID = {{ book['id'] }};</script>{% endif %}
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

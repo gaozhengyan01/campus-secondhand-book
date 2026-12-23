@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园二手书交易助手 · 首页</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body data-page="home">
+  <nav><div class="wrap">
+    <div class="brand"><i>书</i>校园二手书交易助手</div>
+    <div class="links">
+      <a href="/">首页</a><a href="/market">市场</a><a href="/publish">发布</a>
+    </div>
+  </div></nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <h1>把一本旧教材，<br>交到<em>下一个人</em>手里</h1>
+      <p>写一句话就能发布，用大白话就能找到想买的书。</p>
+    </header>
+
+    <div class="stats">
+      <div class="stat"><b>{{ total }}<span>本</span></b><small>当前在售</small></div>
+      <div class="stat"><b>{{ new7 }}<span>本</span></b><small>近 7 天新增</small></div>
+      <div class="stat"><b>91.7<span>%</span></b><small>字段抽取完整率（第 6 章实测）</small></div>
+    </div>
+
+    <div class="card">
+      <h2>最近上架</h2>
+      <div class="books">
+        {% for b in books %}
+        <a class="book" href="/book/{{ b['id'] }}">
+          <div>
+            <div class="t">{{ b['title'] }}</div>
+            <div class="m">{{ b['condition'] or '未说明' }} · 笔迹{{ b['note'] or '未说明' }} ·
+              {{ b['edition'] or '—' }}版 · {{ b['publisher'] or '出版社未说明' }}</div>
+          </div>
+          <div class="p">{{ '¥%g'|format(b['price']) if b['price'] is not none else '未标价' }}</div>
+        </a>
+        {% else %}
+        <p class="muted">还没有书目，去 <a href="/publish">发布</a> 第一本。</p>
+        {% endfor %}
+      </div>
+      <div class="row">
+        <button class="primary" onclick="location.href='/market'">用大白话找书</button>
+        <button onclick="location.href='/publish'">发布一本书</button>
+      </div>
+    </div>
+
+    <p class="muted">
+      整理引擎：{{ '大模型接口（%s）'|format(model) if has_model else '规则兜底（未配置 API_KEY，页面照样能跑）' }}；
+      书目描述由 AI 整理，请与卖家核实。
+    </p>
+    <footer>《人工智能导论》课程设计 · 高正艳 2026741135 · 陇东学院 数学与信息工程学院</footer>
+  </div>
+</body>
+</html>
