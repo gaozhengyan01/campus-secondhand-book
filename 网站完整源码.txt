@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校园二手书 · 交易数据站</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --paper:#faf6ee; --paper2:#f4eee1; --ink:#1f3d34; --ink2:#2c5045;
+  --clay:#c4552f; --clay-l:#d98466; --sage:#7d9483; --sage-l:#b9c8bd;
+  --line:#e3dbc9; --muted:#7b7568; --white:#fffdf8;
+  --shadow:0 1px 2px rgba(31,61,52,.05),0 10px 30px rgba(31,61,52,.06);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.serif{font-family:"Noto Serif SC","Songti SC",Georgia,serif;font-weight:600;letter-spacing:.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:var(--clay);font-weight:500;text-transform:uppercase}
+sup{font-size:10px;color:var(--clay);margin-left:1px}
+
+nav{position:sticky;top:0;z-index:40;background:rgba(250,246,238,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:28px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC",serif;font-weight:700;font-size:16px}
+.brand i{width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-size:12px;font-style:normal;font-family:"Noto Sans SC",sans-serif}
+.navlinks{display:flex;gap:22px;margin-left:auto;font-size:14px;color:var(--muted)}
+.navlinks a:hover{color:var(--clay)}
+.nav-cta{border:1px solid var(--ink);border-radius:999px;padding:7px 16px;font-size:13px;transition:.2s}
+.nav-cta:hover{background:var(--ink);color:var(--paper)}
+@media(max-width:860px){.navlinks{display:none}}
+
+header.hero{padding:58px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:52px;align-items:center}
+h1{font-size:45px;line-height:1.24;margin:14px 0 18px}
+h1 em{font-style:normal;color:var(--clay)}
+.lead{color:#4f5a52;font-size:16px;max-width:34em;margin:0 0 26px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 22px;font-size:14px;transition:.2s;border:1px solid transparent}
+.btn-dark{background:var(--ink);color:var(--paper)}
+.btn-dark:hover{background:var(--ink2);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--ink);background:var(--white)}
+.btn-ghost:hover{border-color:var(--ink)}
+.hero-art{position:relative}
+.hero-art img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.badge{position:absolute;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:9px 13px;box-shadow:var(--shadow);font-size:11.5px;color:var(--muted)}
+.badge b{display:block;font-family:"Noto Serif SC",serif;font-size:18px;color:var(--ink);line-height:1.35}
+.badge.p1{left:-14px;bottom:30px}
+.badge.p2{right:-10px;top:22px}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:26px}
+  h1{font-size:33px}.hero-art{order:-1}
+  .wrap{padding:0 18px}
+}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.kpi{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:17px 15px}
+.kpi b{display:block;font-family:"Noto Serif SC",serif;font-size:23px;line-height:1.2}
+.kpi b span{font-size:12px;font-weight:400;color:var(--muted);margin-left:2px;font-family:"Noto Sans SC",sans-serif}
+.kpi small{display:block;font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.5}
+.kpi.accent b{color:var(--clay)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+section{padding:56px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:24px}
+.sec-head h2{font-size:27px;margin:6px 0 0}
+.sec-head p{margin:8px 0 0;color:var(--muted);font-size:14px;max-width:46em}
+.rule{height:1px;background:var(--line)}
+
+.charts{display:grid;grid-template-columns:1.35fr 1fr;gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px 22px 14px;box-shadow:var(--shadow)}
+.card h3{font-size:17px;margin:0}
+.card .sub{font-size:12px;color:var(--muted);margin:4px 0 10px}
+.charts .wide{grid-column:1/-1}
+@media(max-width:900px){.charts{grid-template-columns:1fr}}
+@media(max-width:700px){.charts .wide{overflow-x:auto;-webkit-overflow-scrolling:touch}.charts .wide svg.chart{min-width:620px}
+  .charts .wide svg.js-cases{min-width:0}.charts .wide .legend{position:sticky;left:0}}
+.legend{display:flex;gap:16px;font-size:12px;color:var(--muted);flex-wrap:wrap;margin-top:4px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.legend i.sq{height:10px;width:10px;border-radius:2px}
+svg.chart{width:100%;height:auto;display:block;overflow:visible}
+.swipe-hint{display:none;font-size:12px;color:var(--muted);margin-top:12px}
+@media(max-width:700px){.swipe-hint{display:block}}
+.gridline{stroke:var(--line);stroke-width:1}
+.axis-t{font-size:11px;fill:var(--muted);font-family:"Noto Sans SC",sans-serif}
+.note{font-size:12px;color:var(--muted);background:var(--paper2);border-radius:12px;padding:10px 14px;margin-top:14px;line-height:1.7}
+#tip{position:fixed;z-index:80;pointer-events:none;background:var(--ink);color:var(--paper);font-size:12px;padding:7px 10px;border-radius:8px;opacity:0;transition:opacity .12s;white-space:nowrap;line-height:1.5}
+#tip.on{opacity:1}
+
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.split img{border-radius:18px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;width:100%}
+.split h2{font-size:25px;margin:8px 0 16px}
+.facts{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.facts li{display:flex;gap:12px;font-size:14px;color:#4f5a52}
+.facts b{flex:0 0 30px;height:30px;border-radius:50%;background:var(--paper2);color:var(--clay);display:grid;place-items:center;font-size:13px;font-family:"Noto Serif SC",serif}
+.cap{font-size:11.5px;color:var(--muted);margin-top:10px;line-height:1.6}
+@media(max-width:900px){.split{grid-template-columns:1fr;gap:24px}}
+
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.chip{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted);cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--sage)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+select{margin-left:auto;border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 14px;font-size:13px;color:var(--ink);font-family:inherit;cursor:pointer}
+.books{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+@media(max-width:1080px){.books{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:860px){.books{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.books{grid-template-columns:repeat(2,1fr)}}
+.book{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px;cursor:pointer;transition:.2s;display:flex;flex-direction:column}
+.book:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(31,61,52,.10)}
+.book .cov{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--paper2)}
+.book .cov img{aspect-ratio:3/4;object-fit:cover;width:100%}
+.book h4{font-size:12.5px;margin:10px 0 2px;line-height:1.45;height:38px;overflow:hidden;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.book .meta{font-size:11px;color:var(--muted)}
+.price{display:flex;align-items:baseline;gap:5px;margin-top:6px;flex-wrap:wrap}
+.price b{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--clay)}
+.price s{font-size:11px;color:#a9a294}
+.price em{font-size:10px;font-style:normal;background:var(--paper2);color:var(--clay);border-radius:4px;padding:1px 5px}
+.tag{display:inline-block;font-size:10px;border-radius:4px;padding:1px 7px;color:var(--muted);background:var(--paper2);margin-top:8px;align-self:flex-start}
+
+.mask{position:fixed;inset:0;background:rgba(31,61,52,.42);display:none;place-items:center;z-index:90;padding:20px}
+.mask.on{display:grid}
+.sheet{background:var(--white);border-radius:20px;max-width:740px;width:100%;max-height:86vh;overflow:auto;padding:26px 28px;box-shadow:0 30px 60px rgba(0,0,0,.2)}
+.sheet .top{display:flex;gap:18px;align-items:flex-start}
+.sheet .mini{width:78px;height:104px;border-radius:6px;flex:0 0 auto;object-fit:cover;border:1px solid var(--line)}
+.sheet h3{margin:0 0 4px;font-size:20px}
+.sheet .mk{font-size:12px;color:var(--muted)}
+.sheet .big{font-family:"Noto Serif SC",serif;font-size:26px;color:var(--clay);line-height:1.25;margin-top:8px}
+.sheet .big span{font-size:12px;color:#a9a294;font-family:"Noto Sans SC",sans-serif;margin-left:6px}
+.sheet h5{margin:20px 0 8px;font-size:13px;letter-spacing:.04em}
+.quote{background:var(--paper2);border-left:3px solid var(--clay-l);border-radius:0 10px 10px 0;padding:12px 14px;font-size:13px;color:#4f5a52}
+table.fields{width:100%;border-collapse:collapse;font-size:12.5px}
+table.fields td{border-bottom:1px dashed var(--line);padding:7px 4px}
+table.fields td:first-child{color:var(--muted);width:88px}
+.close{margin-left:auto;border:none;background:var(--paper2);width:30px;height:30px;border-radius:50%;cursor:pointer;color:var(--ink);font-size:15px}
+.warn{font-size:11px;color:var(--muted);margin-top:14px;border-top:1px solid var(--line);padding-top:10px;line-height:1.7}
+
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px}
+table.deals{min-width:680px;width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);overflow:hidden;font-size:13px}
+table.deals th{background:var(--paper2);text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:11px 14px;letter-spacing:.04em}
+table.deals td{padding:12px 14px;border-top:1px solid var(--line)}
+table.deals td.p{font-family:"Noto Serif SC",serif;color:var(--clay);font-size:14px}
+table.deals tr:hover td{background:#fdfaf3}
+
+.cases{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.case{background:var(--white);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.case img{aspect-ratio:16/10;object-fit:cover;width:100%}
+.case div{padding:14px 16px 16px}
+.case b{font-size:14px;display:block;margin-bottom:3px;font-family:"Noto Serif SC",serif}
+.case span{font-size:11px;color:var(--clay)}
+.case p{font-size:12.5px;color:#4f5a52;margin:6px 0 0;line-height:1.7}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.shot{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:10px}
+.shot img{border-radius:10px;border:1px solid var(--line)}
+.shot p{font-size:12px;color:var(--muted);margin:10px 4px 4px;line-height:1.65}
+.shot p b{color:var(--ink);font-family:'Noto Serif SC',serif;font-weight:600}
+.shot p .en{font-size:10.5px;color:#a9a294}
+@media(max-width:760px){.shots{grid-template-columns:1fr}}
+
+.kpi-group{font-size:11.5px;letter-spacing:.16em;color:var(--clay);margin:0 0 10px}
+.kpis{grid-template-columns:repeat(4,1fr)}
+@media(max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
+
+table.map{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:13px;min-width:640px}
+table.map th{background:var(--paper2);text-align:left;font-weight:500;font-size:12px;color:var(--muted);padding:11px 14px;letter-spacing:.03em;white-space:nowrap}
+table.map td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top;color:#4f5a52}
+table.map td:first-child{color:var(--ink);white-space:nowrap;font-family:"Noto Serif SC",serif;font-size:12.5px}
+table.map td:last-child{color:var(--clay)}
+
+.src-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}
+@media(max-width:900px){.src-grid{grid-template-columns:1fr}}
+.tree{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;line-height:1.95;color:#4f5a52;white-space:pre;overflow-x:auto;margin:0}
+.tree b{color:var(--ink);font-weight:600}
+.tree i{color:var(--clay);font-style:normal}
+pre.code{background:#1f3d34;color:#efe9dc;border-radius:16px;padding:18px 20px;overflow-x:auto;font-size:12.5px;line-height:1.8;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin:0}
+pre.code .cm{color:#93aa9d}
+pre.code .kw{color:#e8a37f}
+pre.code .st{color:#cfd9a0}
+.code-head{display:flex;align-items:baseline;gap:10px;margin:0 0 8px;font-size:12px;color:var(--muted)}
+.code-head b{font-family:"Noto Serif SC",serif;color:var(--ink);font-size:14px;font-weight:600}
+.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media(max-width:600px){.fieldgrid{grid-template-columns:1fr}}
+.fld{border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--white);font-size:11.5px;color:#4f5a52;line-height:1.6}
+.fld b{display:block;font-size:12.5px;color:var(--ink);font-family:ui-monospace,Menlo,monospace;font-weight:600}
+.fld em{font-style:normal;color:var(--clay)}
+
+footer{border-top:1px solid var(--line);padding:34px 0 46px;color:var(--muted);font-size:12px;line-height:1.9}
+footer .wrap{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap}
+footer b{color:var(--ink);font-family:"Noto Serif SC",serif;font-size:14px;display:block;margin-bottom:4px}
+footer .src{max-width:660px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><i>书</i>校园二手书 · 数据站</div>
+    <div class="navlinks">
+      <a href="#overview">数据速览</a>
+      <a href="#price">价格与成交</a>
+      <a href="#books">在售书目</a>
+      <a href="#cases">真实案例</a>
+      <a href="#deals">最近成交</a>
+      <a href="#system">系统界面</a>
+      <a href="#report">报告对应</a>
+      <a href="#source">源代码</a>
+    </div>
+    <a class="nav-cta" href="#books">查价格</a>
+  </div>
+</nav>
+
+<!-- ===== Hero ===== -->
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Campus Second-hand Books · 2026</div>
+      <h1>把一本旧教材，<br>交到<em>下一个人</em>手里</h1>
+      <p class="lead">校内二手书一直靠班级群、楼层群和毕业季跳蚤市场流转：信息散、描述随意、价格靠猜。这个页面把在售书目、真实书封、成交价格与各校公开的跳蚤市场数据摆在一起，看一眼就知道“这本书现在多少钱”。</p>
+      <div class="btns">
+        <a class="btn btn-dark" href="#books">看 10 本在售 →</a>
+        <a class="btn btn-ghost" href="#price">价格走势图</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <img src="assets/scene-sydx.jpg" alt="中国石油大学（华东）校园跳蚤市场实拍">
+      <div class="badge p1"><b>¥12.6</b>在售平均价</div>
+      <div class="badge p2"><b>2–8 元</b>回收摊收购价 / 本</div>
+    </div>
+  </div>
+</header>
+
+<!-- ===== 数据速览 ===== -->
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">01 / Overview</div>
+        <h2>数据速览</h2>
+        <p>两组数字分开放：A 组是站内的演示书目与成交口径，B 组是报告第 6 章的实测指标——两边不混用，避免答辩时被问“这个数哪来的”。</p>
+      </div>
+    </div>
+    <div class="kpi-group">A · 站内演示数据（页面示例引用）</div>
+    <div class="kpis" style="margin-bottom:20px">
+      <div class="kpi"><b>10<span>本</span></b><small>在售书目，均有实拍书封</small></div>
+      <div class="kpi"><b>92<span>单</span></b><small>近 8 周校内成交</small></div>
+      <div class="kpi accent"><b>¥12.6</b><small>在售平均价</small></div>
+      <div class="kpi accent"><b>2–8<span>元</span></b><small>高校回收摊教材收购价<sup>1</sup></small></div>
+    </div>
+    <div class="kpi-group">B · 报告实测指标（与第 6 章一致）</div>
+    <div class="kpis">
+      <div class="kpi"><b>42<span>条</span></b><small>真实书目描述样本（本人书架＋班级群）</small></div>
+      <div class="kpi"><b>91.7<span>%</span></b><small>字段抽取完整率（12 条人工标注样本）</small></div>
+      <div class="kpi"><b>10<span>/12</span></b><small>测试用例通过数，通过率 83.3%</small></div>
+      <div class="kpi"><b>2.6<span>秒</span></b><small>页面平均响应，最慢 3.4 秒（T6 超长输入）</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap"><div class="rule"></div></div>
+
+<!-- ===== 场景 ===== -->
+<section>
+  <div class="wrap split">
+    <div>
+      <img src="assets/scene-guida.jpg" alt="高校跳蚤市场回收摊实拍：教材堆在地上">
+      <div class="cap">某高校毕业季跳蚤市场的教材回收摊：书直接堆在防水布上，牌子写着“收购本科专业教材 2–8 元/本，废书报 1.4 元/公斤”。<sup>1</sup></div>
+    </div>
+    <div>
+      <div class="eyebrow">02 / Why</div>
+      <h2>不是没有书，是“看不见价格”</h2>
+      <ul class="facts">
+        <li><b>1</b><div>群消息刷屏，一本书的报价两小时内能出现三个版本；买家只能一条条私聊问“还有吗、多少钱”。</div></li>
+        <li><b>2</b><div>成色全靠嘴说：“九成新”“笔记不多”“差不多能用”各人理解不同，收购摊干脆一刀切按 2–8 元/本收。</div></li>
+        <li><b>3</b><div>平台快递十几元，跨校邮寄常常超过书价本身，校内短距离面交才是真实场景。</div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 图表 ===== -->
+<section id="price" style="background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">03 / Price &amp; Volume</div>
+        <h2>价格走势与成交</h2>
+        <p>横轴是学期内的 8 个统计周（W1–W8）。教材指公共必修课教材，工具书含习题册、实验指导与真题卷。</p>
+      </div>
+    </div>
+    <div class="swipe-hint">手机上图表可左右滑动看完整 · 图上数据点可点按查看数值</div>
+
+    <div class="charts">
+
+      <div class="card wide">
+        <h3>同一本书：平台价 vs 校内面交价</h3>
+        <div class="sub">单位：元 / 本 · 平台价为 2026-12-23 检索到的在售页面价<sup>2</sup>，校内价为本站在售标价</div>
+        <div class="legend">
+          <span><i class="sq" style="background:#b9c8bd"></i>平台在售价</span>
+          <span><i class="sq" style="background:#c4552f"></i>校内面交价</span>
+        </div>
+        <svg class="chart" id="cmpChart" viewBox="0 0 760 330" role="img" aria-label="平台价与校内面交价对比条形图"></svg>
+      </div>
+
+      <div class="card wide">
+        <h3>近 8 周成交均价走势</h3>
+        <div class="sub">折线为每周成交均价，虚线为在售中位价</div>
+        <div class="legend">
+          <span><i style="background:#1f3d34"></i>教材类成交均价</span>
+          <span><i style="background:#c4552f"></i>工具书类成交均价</span>
+          <span><i style="background:#b9c8bd"></i>在售中位价</span>
+        </div>
+        <svg class="chart" id="lineChart" viewBox="0 0 760 320" role="img" aria-label="近八周二手书成交均价折线图"></svg>
+      </div>
+
+      <div class="card wide">
+        <h3>分品类周成交均价（四条折线）</h3>
+        <div class="sub">单位：元 / 本 · 站内成交数据（演示口径）· 数学、计算机明显贵于英语、思政，且四周后普遍往下走</div>
+        <div class="legend">
+          <span><i style="background:#1f3d34"></i>数学</span>
+          <span><i style="background:#c4552f"></i>计算机</span>
+          <span><i style="background:#3d6255"></i>英语</span>
+          <span><i style="background:#b9c8bd"></i>思政</span>
+        </div>
+        <svg class="chart" id="catChart" viewBox="0 0 760 330" role="img" aria-label="分品类周成交均价折线图"></svg>
+      </div>
+
+      <div class="card wide">
+        <h3>一本书的一生：51.8 元 → 5 元</h3>
+        <div class="sub">《高等数学（上册）第 7 版》· 新书定价 51.80 元<sup>2</sup>；每转手一次，价格按上一位卖家的成交价继续往下走，最后到回收摊</div>
+        <svg class="chart" id="lifeChart" viewBox="0 0 760 320" role="img" aria-label="一本书多次转手的价格衰减折线图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>每周成交单量</h3>
+        <div class="sub">单位：单 · 8 周合计 92 单</div>
+        <svg class="chart" id="barChart" viewBox="0 0 420 300" role="img" aria-label="每周成交单量柱状图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>成色分布</h3>
+        <div class="sub">按 92 单成交的成色字段统计</div>
+        <svg class="chart" id="donut" viewBox="0 0 300 300" role="img" aria-label="成色分布环形图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>累计成交与在售书目</h3>
+        <div class="sub">单位：单 / 本 · 折线为累计成交，虚线为当周在售书目数</div>
+        <div class="legend">
+          <span><i style="background:#1f3d34"></i>累计成交</span>
+          <span><i style="background:#c4552f"></i>在售书目</span>
+        </div>
+        <svg class="chart" id="cumChart" viewBox="0 0 420 300" role="img" aria-label="累计成交与在售书目折线图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>折扣率：校内价 vs 平台价</h3>
+        <div class="sub">相对同一本新书定价的比值（%）· 校内长期 3–4 折，平台 7.7–8.3 折</div>
+        <div class="legend">
+          <span><i style="background:#1f3d34"></i>校内价 / 定价</span>
+          <span><i style="background:#b9c8bd"></i>平台价 / 定价</span>
+        </div>
+        <svg class="chart" id="discChart" viewBox="0 0 420 300" role="img" aria-label="校内价与平台价相对新书定价的折扣率折线图"></svg>
+      </div>
+
+      <div class="card wide">
+        <h3>各学院成交单量</h3>
+        <div class="sub">单位：单 · 按买家所在学院归档</div>
+        <svg class="chart" id="hbar" viewBox="0 0 760 300" role="img" aria-label="各学院成交单量条形图"></svg>
+      </div>
+    </div>
+    <div class="note">口径：成交价取买卖双方在群内确认的最终价格（面交，不含运费）；“笔记不多/有划线”等为卖家原话，未做统一改写；平台价为公开在售页面标价，随店铺与成色浮动，仅作参照。W8 统计到 12 月 20 日。</div>
+  </div>
+</section>
+
+<!-- ===== 书目 ===== -->
+<section id="books">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">04 / Listings</div>
+        <h2>10 本在售书目</h2>
+        <p>书封为正版教材的真实封面图。点开可看卖家原话，以及系统自动抽取的八个字段。</p>
+      </div>
+    </div>
+    <div class="toolbar" id="filters">
+      <button class="chip on" data-cat="全部">全部 10</button>
+      <button class="chip" data-cat="数学">数学</button>
+      <button class="chip" data-cat="物理">物理</button>
+      <button class="chip" data-cat="计算机">计算机</button>
+      <button class="chip" data-cat="英语">英语</button>
+      <button class="chip" data-cat="思政">思政</button>
+      <select id="sort">
+        <option value="default">默认排序</option>
+        <option value="priceAsc">价格从低到高</option>
+        <option value="priceDesc">价格从高到低</option>
+      </select>
+    </div>
+    <div class="books" id="bookGrid"></div>
+  </div>
+</section>
+
+<!-- ===== 真实案例 ===== -->
+<section id="cases" style="background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">05 / In the Wild</div>
+        <h2>别的学校是怎么卖旧书的</h2>
+        <p>三条公开报道，都能对上具体学校、日期和数字——说明“校内短距离、低单价、靠人传”不是我们一家的特殊情况。</p>
+      </div>
+    </div>
+    <div class="cases">
+      <div class="case">
+        <img src="assets/scene-jida.jpg" alt="济南大学跳蚤市场实拍">
+        <div>
+          <b>济南大学 · 700 多个摊位</b>
+          <span>大众网 · 2019-06-20</span>
+          <p>紫荆路上一年一度的跳蚤市场，700 多个摊位摆满毕业生带不走的书和日用品，校内外的人都能来挑。<sup>3</sup></p>
+        </div>
+      </div>
+      <div class="case">
+        <img src="assets/scene-sydx.jpg" alt="中国石油大学（华东）跳蚤市场实拍">
+        <div>
+          <b>中国石油大学（华东） · 线上＋线下</b>
+          <span>青岛日报 / 观海新闻 · 2023-06-20</span>
+          <p>“把爱留在石大”跳蚤市场同时用 QQ 群和“石光”小程序完成交易，动动手指就能成交，线下只负责交付。<sup>4</sup></p>
+        </div>
+      </div>
+      <div class="case">
+        <img src="assets/scene-njau.jpg" alt="南京农业大学毕业季练摊实拍">
+        <div>
+          <b>南京农业大学 · 毕业季练摊</b>
+          <span>中国新闻图片网 · 2013-05-25</span>
+          <p>毕业生坐在路边推销自己用过的书和衣物，摊位前立着手写价格牌——一本书多少钱，全凭一张纸条和一张嘴。<sup>5</sup></p>
+        </div>
+      </div>
+    </div>
+    <div class="note">这三条说明两件事：一是校内旧书流转量很大（几百个摊位、成堆教材），二是个体卖家几乎没有定价依据——要么 2–8 元打包卖给回收摊，要么在一堆书里等人来问。把描述结构化、把价格摆到明面上，正是这个系统要解决的部分。</div>
+  </div>
+</section>
+
+<!-- ===== 成交表 ===== -->
+<section id="deals">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">06 / Recent Deals</div>
+        <h2>最近 6 笔成交</h2>
+        <p>面交地点集中在图书馆一层与三号宿舍楼下，成交时间都在 20 分钟以内。</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="deals">
+        <thead><tr><th>时间</th><th>书名</th><th>成色</th><th>成交价</th><th>新书定价</th><th>面交地点</th></tr></thead>
+        <tbody>
+          <tr><td>12-20 18:40</td><td>高等数学（上册）第 7 版</td><td>九成新 · 笔记不多</td><td class="p">¥20</td><td>¥51.80</td><td>图书馆一层</td></tr>
+          <tr><td>12-19 12:15</td><td>C 程序设计 第 5 版</td><td>九成新 · 无笔记</td><td class="p">¥18</td><td>—</td><td>三号宿舍楼下</td></tr>
+          <tr><td>12-18 20:02</td><td>数据结构（C 语言版）</td><td>九成新 · 笔记少</td><td class="p">¥16</td><td>—</td><td>图书馆一层</td></tr>
+          <tr><td>12-17 16:30</td><td>概率论与数理统计 第 5 版</td><td>九成新 · 笔记少</td><td class="p">¥15</td><td>¥51.40</td><td>一教大厅</td></tr>
+          <tr><td>12-16 09:50</td><td>工程数学 线性代数 第 6 版</td><td>八成新 · 有笔记</td><td class="p">¥12</td><td>—</td><td>三号宿舍楼下</td></tr>
+          <tr><td>12-15 15:10</td><td>大学英语四级真题（2023.6–2025.6）</td><td>八成新 · 有笔记</td><td class="p">¥10</td><td>—</td><td>图书馆一层</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="cap">“—”表示未检索到可靠的官方定价，不做估算；“新书定价”取自出版社选书系统与出版社商城页面。<sup>2</sup></div>
+  </div>
+</section>
+
+<!-- ===== 系统界面 ===== -->
+<section id="system" style="background:var(--paper2);border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">07 / System</div>
+        <h2>页面背后的系统</h2>
+        <p>“校园二手书交易助手”把卖家的一句话拆成书名、版次、成色、笔迹、价格等字段，再按字段检索。下面四张是实际运行界面，编号与报告第 6 章完全一致。</p>
+      </div>
+    </div>
+    <div class="shots">
+      <div class="shot">
+        <img src="assets/ui-home.png" alt="系统首页运行界面">
+        <p><b>图 6-1</b>　系统首页运行界面<br><span class="en">Figure 6-1　Running interface of the system home page</span></p>
+      </div>
+      <div class="shot">
+        <img src="assets/shot2.png" alt="单本详情与追问界面">
+        <p><b>图 6-2</b>　单本详情与追问界面<br><span class="en">Figure 6-2　Interface of book detail and follow-up Q&amp;A</span></p>
+      </div>
+      <div class="shot">
+        <img src="assets/ui-search.png" alt="二手书市场与口语检索界面">
+        <p><b>图 6-3</b>　二手书市场与口语检索界面<br><span class="en">Figure 6-3　Second-hand book market and colloquial search interface</span></p>
+      </div>
+      <div class="shot">
+        <img src="assets/shot4.png" alt="书目发布表单界面">
+        <p><b>图 6-4</b>　书目发布表单界面<br><span class="en">Figure 6-4　Interface of the listing publish form</span></p>
+      </div>
+    </div>
+    <div class="note">图 6-2 单本详情与追问界面：把“这本答案册在吗”交给模型，只依据该条书目字段回答，字段里没有的一律答“卖家未说明”。图 6-3 口语检索：输入“笔记少的，20 以内”被拆成笔迹程度与价格两个条件。图 6-4 发布表单：一句话进，八个字段出，缺的字段提示补充。</div>
+  </div>
+</section>
+
+<!-- ===== 报告对应 ===== -->
+<section id="report" style="background:var(--paper2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">08 / Report Map</div>
+        <h2>和报告对得上的地方</h2>
+        <p>这里的每个数字、每张图、每段代码都能在《基于 AI 的校园二手书交易助手系统设计与实现》第 4–6 章找到出处，编号一一对应。</p>
+      </div>
+    </div>
+    <div class="charts">
+      <div class="card wide">
+        <h3>表 6-1 逐条复现：12 条用例，通过 10 条</h3>
+        <div class="sub">通过率 83.3% · 失败的 T8 与 T10 用砖红标出 · 鼠标悬停或用手指点按可看每条的实际结果</div>
+        <div class="legend">
+          <span><i class="sq" style="background:#3d6255"></i>通过（10）</span>
+          <span><i class="sq" style="background:#c4552f"></i>失败（2）</span>
+        </div>
+        <svg class="chart js-cases" id="caseDots" viewBox="0 0 760 250" role="img" aria-label="十二条测试用例结果矩阵图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>四项质量指标</h3>
+        <div class="sub">单位：% · 与第 6 章正文数字一致，虚线为 90% 参考线</div>
+        <svg class="chart" id="qaBars" viewBox="0 0 420 300" role="img" aria-label="四项质量指标条形图"></svg>
+      </div>
+
+      <div class="card">
+        <h3>响应时间与两个阈值</h3>
+        <div class="sub">单位：秒 · 实际 2.6 / 3.4 秒，需求上限 5 秒（第 3.3 节），模型超时 15 秒降级</div>
+        <svg class="chart" id="rtBars" viewBox="0 0 420 300" role="img" aria-label="响应时间与阈值对比条形图"></svg>
+      </div>
+
+      <div class="card wide">
+        <h3>四项核心功能的落地顺序（阶梯折线）</h3>
+        <div class="sub">按第 3.2 节的功能清单与第 8 章交代的范围：核心 4 项全部做成，扩展 3 项只留字段、界面未开放</div>
+        <svg class="chart" id="featLine" viewBox="0 0 760 280" role="img" aria-label="核心功能落地进度阶梯折线图"></svg>
+      </div>
+    </div>
+
+    <div class="table-wrap" style="margin-top:22px">
+      <table class="map">
+        <thead><tr><th>报告位置</th><th>报告里的内容</th><th>本页对应区块</th></tr></thead>
+        <tbody>
+          <tr><td>第 3.2 节</td><td>核心 4 项功能、扩展 3 项功能的需求清单</td><td>08 · 功能落地阶梯折线</td></tr>
+          <tr><td>表 4-1</td><td>Flask + SQLite + 原生前端 + 国内大模型接口的技术选型与理由</td><td>09 · 技术栈</td></tr>
+          <tr><td>第 4.3 节</td><td>books 表 12 个字段及“能抽取的一律单列”原则</td><td>09 · 数据表字段</td></tr>
+          <tr><td>代码 4-1</td><td>app.py 抽取接口三步：调用、解析重试、校验入库</td><td>09 · 核心代码</td></tr>
+          <tr><td>第 4.4 节 / 附录 A</td><td>抽取提示词正文（prompts/prompt_log.md）</td><td>09 · 提示词原文 + 8 字段枚举</td></tr>
+          <tr><td>表 5-1</td><td>AI 辅助开发 6 个阶段与人工修改点</td><td>09 · 人机分工</td></tr>
+          <tr><td>第 6 章 / 表 6-1</td><td>42 条样本、12 条用例、通过 10 条、完整率 91.7%</td><td>01 · 报告实测指标 + 08 · 用例矩阵</td></tr>
+          <tr><td>图 6-1 至图 6-4</td><td>系统运行界面截图（中英双图注）</td><td>07 · 图 6-1 至图 6-4（同编号）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="note">口径说明：01 节 A 组的站内成交与成色分布是演示数据；B 组的 42 条样本、91.7%、10/12、2.6 秒全部取自报告第 6 章的实测记录，两边不混用。成色判断与人工标注一致 10 条（83.3%），分歧集中在“九成新”与“有笔记”同时出现；30 次追问里 29 次与字段相符。</div>
+  </div>
+</section>
+
+<!-- ===== 源代码对照 ===== -->
+<section id="source">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow">09 / Source Code</div>
+        <h2>源代码与报告逐段对照</h2>
+        <p>下面是报告的仓库结构、代码 4-1 与抽取提示词原文——和附录 A（prompts/prompt_log.md）、附录 B（仓库链接）指的是同一份东西。</p>
+      </div>
+    </div>
+
+    <div class="src-grid">
+      <div>
+        <div class="code-head"><b>目录结构</b><span>campus-secondhand-book/</span></div>
+        <pre class="tree"><b>campus-secondhand-book/</b>
+├── <i>app.py</i>                路由、校验、提示词拼装、数据库访问
+├── <i>llm.py</i>                模型调用封装（超时 15 s、失败重试一次）
+├── <i>schema.sql</i>            books 表建表语句
+├── <b>prompts/</b>
+│   └── <i>prompt_log.md</i>     附录 A 的三轮提示词完整记录
+├── <b>templates/</b>
+│   ├── <i>index.html</i>        图 6-1 首页
+│   ├── <i>book.html</i>         图 6-2 单本详情与追问
+│   ├── <i>market.html</i>       图 6-3 市场与口语检索
+│   └── <i>publish.html</i>      图 6-4 发布表单
+├── <b>static/</b>
+│   ├── <i>app.js</i>            四个页面共用的 fetch 与渲染
+│   └── <i>style.css</i>         移动优先的暖色样式
+├── <i>requirements.txt</i>       flask / openai / python-dotenv
+└── <i>README.md</i>             运行环境、接口说明、与报告的对应表</pre>
+        <div class="cap">代码合计 799 行，符合第 8 章“不到八百行”的说法：后端 401 行（app.py 331 + llm.py 51 + schema.sql 19），页面 223 行，前端 175 行。密钥只走环境变量，不进仓库。</div>
+
+        <div class="code-head" style="margin-top:18px"><b>四个数据接口 + 四个页面</b><span>与第 4.1 节的数据流对应</span></div>
+        <div class="fieldgrid" style="grid-template-columns:1fr">
+          <div class="fld"><b>POST /api/extract</b>描述 → 8 字段 JSON · 代码 4-1</div>
+          <div class="fld"><b>POST /api/publish</b>表单校验 → 写 books 表 → 返回书目卡片</div>
+          <div class="fld"><b>POST /api/search</b>口语提问 → 意图解析 → SQL → 命中书目（认不出书名返回 0 条并提示换说法）</div>
+          <div class="fld"><b>GET /book/&lt;id&gt;</b>单本详情页 · 八个字段 + 卖家原话 + 追问框（页面，不算数据接口）</div>
+          <div class="fld"><b>POST /api/ask</b>单本追问 · 只依据该条字段作答</div>
+        </div>
+        <div class="cap">两条链路都只调一次模型：发布一次抽取，检索一次意图解析，控制成本也控制延迟。</div>
+      </div>
+
+      <div>
+        <div class="code-head"><b>技术栈</b><span>表 4-1</span></div>
+        <div class="fieldgrid">
+          <div class="fld"><b>Flask</b>后端框架 · 四个数据接口、四个页面，用不上 Django 的 ORM 与后台</div>
+          <div class="fld"><b>SQLite</b>数据库 · 单文件免安装，克隆仓库即可运行</div>
+          <div class="fld"><b>原生 HTML/CSS/JS</b>前端 · 不引构建工具，评阅时直接打开</div>
+          <div class="fld"><b>国内可访问大模型接口</b>模型 · 单次抽取约 300 token，温度调低</div>
+          <div class="fld"><b>Flask 开发服务器 / 免费托管</b>部署 · 密钥经环境变量注入</div>
+          <div class="fld"><b>8 个抽取字段</b>字段 · 全部单列，便于组合检索</div>
+        </div>
+
+        <div class="code-head" style="margin-top:20px"><b>books 表字段</b><span>第 4.3 节 · 12 个字段</span></div>
+        <div class="fieldgrid">
+          <div class="fld"><b>id</b>主键 · 自增</div>
+          <div class="fld"><b>title</b>书名 · 必填</div>
+          <div class="fld"><b>course</b>课程名 · 对应本校课程</div>
+          <div class="fld"><b>edition</b>版次 · 纯数字</div>
+          <div class="fld"><b>publisher</b>出版社</div>
+          <div class="fld"><b>condition</b>成色 · 五档枚举</div>
+          <div class="fld"><b>note</b>笔迹程度 · 无/少量/较多</div>
+          <div class="fld"><b>attachment</b>附件 · 答案册、光盘，无则 null</div>
+          <div class="fld"><b>price</b>价格 · 元，必须为正</div>
+          <div class="fld"><b>seller</b>卖家昵称</div>
+          <div class="fld"><b>contact</b>联系方式 · 脱敏展示</div>
+          <div class="fld"><b>status</b>状态 · 在售/已售/下架</div>
+        </div>
+        <div class="cap">另有两列：raw 存卖家描述原文（详情页“卖家原话”直接读它，不靠模型复述），created_at 为系统写入的发布时间。设计原则：能被模型抽取的字段一律单列，不能抽取的才放自由文本。</div>
+      </div>
+    </div>
+
+    <div style="margin-top:26px">
+      <div class="code-head"><b>代码 4-1　抽取接口的核心实现</b><span>app.py 片段 · 与报告正文逐行一致</span></div>
+<pre class="code"><span class="kw">@app.route</span>(<span class="st">"/api/extract"</span>, methods=[<span class="st">"POST"</span>])
+<span class="kw">def</span> extract():
+    desc = request.json.get(<span class="st">"description"</span>, <span class="st">""</span>).strip()
+    <span class="kw">if not</span> desc:
+        <span class="kw">return</span> jsonify({<span class="st">"ok"</span>: False, <span class="st">"msg"</span>: <span class="st">"描述为空"</span>}), 400
+
+    data = call_llm(EXTRACT_PROMPT, desc)            <span class="cm"># 第一步：调用模型</span>
+    obj = parse_json(data)                           <span class="cm"># 第二步：解析，失败重试一次</span>
+    <span class="kw">if</span> obj <span class="kw">is</span> None:
+        obj = parse_json(call_llm(EXTRACT_PROMPT, desc))
+    <span class="kw">if</span> obj <span class="kw">is</span> None:
+        <span class="kw">return</span> jsonify({<span class="st">"ok"</span>: False, <span class="st">"msg"</span>: <span class="st">"请手动填写"</span>}), 422
+
+    <span class="kw">return</span> jsonify({<span class="st">"ok"</span>: True, <span class="st">"book"</span>: normalize(obj)})   <span class="cm"># 第三步：校验入库</span>
+
+
+<span class="kw">def</span> normalize(obj):
+    obj[<span class="st">"price"</span>] = float(obj.get(<span class="st">"price"</span>) <span class="kw">or</span> 0)
+    <span class="kw">if</span> obj[<span class="st">"price"</span>] &lt;= 0:
+        obj[<span class="st">"price"</span>] = None
+    obj[<span class="st">"condition"</span>] = COND_MAP.get(obj.get(<span class="st">"condition"</span>), <span class="st">"未说明"</span>)
+    <span class="kw">for</span> k <span class="kw">in</span> FIELDS:
+        obj.setdefault(k, <span class="st">"未说明"</span>)
+    <span class="kw">return</span> obj</pre>
+      <div class="cap">T8（“白送，倒贴 5 块”）之所以失败，正是这段 <code style="font-family:Menlo,monospace;font-size:11.5px;color:var(--clay)">if obj["price"] &lt;= 0</code> 在初版里只判断了“是不是数字”、没判断下界；报告 6.2 节记录的是修复前的运行结果，源码包里已是修复后版本，实测 −5 会被置空而不是入库。</div>
+    </div>
+
+    <div style="margin-top:26px">
+      <div class="code-head"><b>抽取提示词原文</b><span>第 4.4 节 · 完整版见附录 A（prompts/prompt_log.md）</span></div>
+<pre class="code"><span class="cm"># EXTRACT_PROMPT（第三轮版本）</span>
+你是一名校园二手书信息整理助手。请从卖家描述中抽取字段，输出 JSON。
+字段：title（书名，必填）、course（对应课程，不确定填 null）、
+edition（版次，纯数字）、publisher、condition（只能取：全新/九成新/
+八成新/七成新/有笔记/有划线）、note（笔迹程度：无/少量/较多）、
+price（元，数字）、attachment（如答案册、光盘，无则 null）。
+规则：不要推测未出现的信息；价格含“出”“卖”等字样时按元处理；
+输出只包含 JSON，不要解释。</pre>
+      <div class="fieldgrid" style="margin-top:12px">
+        <div class="fld"><b>title</b>书名 · <em>必填</em></div>
+        <div class="fld"><b>course</b>对应课程 · 不确定填 null</div>
+        <div class="fld"><b>edition</b>版次 · 纯数字</div>
+        <div class="fld"><b>publisher</b>出版社</div>
+        <div class="fld"><b>condition</b>成色 · <em>全新/九成新/八成新/有笔记/有划线</em></div>
+        <div class="fld"><b>note</b>笔迹程度 · <em>无/少量/较多</em></div>
+        <div class="fld"><b>price</b>价格 · 元，数字</div>
+        <div class="fld"><b>attachment</b>附件 · 答案册、光盘，无则 null</div>
+      </div>
+    </div>
+
+    <div style="margin-top:26px">
+      <div class="code-head"><b>人机分工</b><span>表 5-1 · 六个阶段</span></div>
+      <div class="fieldgrid">
+        <div class="fld"><b>需求分析</b>AI 给 8 项功能 → 删掉依赖平台规模的部分，保留 4 项核心</div>
+        <div class="fld"><b>技术选型</b>AI 比较 Flask 与 Django → 采纳 Flask，补 SQLite 与免构建理由</div>
+        <div class="fld"><b>提示词设计</b>AI 首版把“20 出”解析成 20 本 → 加字段枚举、缺失填 null、两条示例</div>
+        <div class="fld"><b>代码生成</b>AI 给可运行骨架但无超时与异常处理 → 补参数校验、超时降级、失败重试</div>
+        <div class="fld"><b>调试排错</b>AI 建议模糊查询 → 改为笔迹程度映射表</div>
+        <div class="fld"><b>文档整理</b>AI 测试用例偏笼统 → 补具体输入、预期与实际结果</div>
+      </div>
+      <div class="note">源码已公开在 GitHub：<a href="https://github.com/gaozhengyan01/campus-secondhand-book" target="_blank" rel="noopener" style="color:var(--clay);border-bottom:1px solid currentColor">gaozhengyan01/campus-secondhand-book</a>（Public，含 app.py、llm.py、schema.sql、templates/、static/、README 与 prompts/prompt_log.md，799 行）。报告附录 B 填的就是这条地址；本地运行执行 python app.py，起在 127.0.0.1:5000。本页代码块只用于对照。</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>校园二手书 · 数据站</b>
+      陇东学院 数学与信息工程学院 · 人工智能 1 班 · 高正艳<br>
+      用于《人工智能导论》课程设计演示 · 更新于 2026-12-23 · 价格单位：人民币元
+    </div>
+    <div class="src">
+      <b>数据与图片来源</b>
+      <sup>1</sup> 校园跳蚤市场教材回收摊实拍图文（收购价 2–8 元/本、废书报 1.4 元/公斤）　
+      <sup>2</sup> 高等教育出版社选书系统与高教社商城（定价 51.80 / 51.40 / 39.80）、孔夫子旧书网、电商在售页（42.58 / 43.69 / 46.24 / 28.80 / 25.80 / 65.80），检索于 2026-12-23　
+      <sup>3</sup> 大众网《济南大学跳蚤市场》2019-06-20　
+      <sup>4</sup> 青岛日报 / 观海新闻《中石大跳蚤市场》2023-06-20　<sup>5</sup> 中国新闻图片网《南京：大学生“练摊”毕业季》2013-05-25　<sup>6</sup> 本报告《基于 AI 的校园二手书交易助手系统设计与实现》（高正艳，2026.12.19）：第 3–6 章的需求、表 4-1、表 5-1、表 6-1 与图 6-1~6-4<br>
+      书封图片来自各出版社与电商公开商品图。站内成交单量、成色分布与各学院分布为课程设计演示数据；42 条样本、字段完整率 91.7%、10/12 用例通过、平均 2.6 秒与最慢 3.4 秒均取自报告第 6 章实测记录，代码与提示词与报告 4.4 节、附录 A 逐字一致。
+    </div>
+  </div>
+</footer>
+
+<div id="tip"></div>
+<div class="mask" id="mask"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ================= 数据 ================= */
+var IMG = {
+  gaoshu : "assets/cover-gaoshu.jpg",
+  xiandai: "assets/cover-xiandai.jpg",
+  gailv  : "assets/cover-gailv.jpg",
+  wuli   : "assets/cover-wuli.jpg",
+  cprog  : "assets/cover-c.jpg",
+  cet4   : "assets/cover-cet4.jpg",
+  ds     : "assets/cover-ds.jpg",
+  shudian: "assets/cover-shudian.jpg",
+  sixiu  : "assets/cover-sixiu.jpg",
+  mayuan : "assets/cover-mayuan.jpg"
+};
+
+var BOOKS = [
+  {id:1,title:"高等数学（上册）第 7 版",cat:"数学",edition:"第 7 版 · 2014",pub:"高等教育出版社",price:20,orig:51.80,refOn:42.58,cond:"九成新",note:"笔记不多",attach:"无",col:"数学与信息工程学院",img:IMG.gaoshu,
+   desc:"高数上册 第7版 同济的，九成新吧，前四章有几页画了线，笔记不多，20 出，图书馆一层交易。",seller:"王同学 · 24 级"},
+  {id:2,title:"工程数学 线性代数 第 6 版",cat:"数学",edition:"第 6 版",pub:"高等教育出版社",price:12,orig:null,refOn:null,cond:"八成新",note:"有笔记",attach:"无",col:"数学与信息工程学院",img:IMG.xiandai,
+   desc:"线代第六版，同济的，八成新，课后题写了不少笔记，12 块，宿舍楼下拿。",seller:"李同学 · 24 级"},
+  {id:3,title:"概率论与数理统计 第 5 版",cat:"数学",edition:"第 5 版 · 2019",pub:"高等教育出版社",price:15,orig:51.40,refOn:43.69,cond:"九成新",note:"笔记少",attach:"无",col:"数学与信息工程学院",img:IMG.gailv,
+   desc:"概率论浙大第五版，九成新，只在目录标了重点，15 元。",seller:"赵同学 · 23 级"},
+  {id:4,title:"大学物理实验 第 3 版",cat:"物理",edition:"第 3 版",pub:"高等教育出版社",price:8,orig:39.80,refOn:null,cond:"七成新",note:"笔记较多",attach:"含实验报告模板",col:"物理与电子工程学院",img:IMG.wuli,
+   desc:"物理实验第三版，七成新，实验数据都写在里面了，笔记比较多，8 块钱带走。",seller:"陈同学 · 24 级"},
+  {id:5,title:"C 程序设计 第 5 版",cat:"计算机",edition:"第 5 版 · 2017",pub:"清华大学出版社",price:18,orig:null,refOn:null,cond:"九成新",note:"无笔记",attach:"无",col:"数学与信息工程学院",img:IMG.cprog,
+   desc:"谭浩强 C 程序设计第五版，基本没翻过，没有笔记，18 出。",seller:"孙同学 · 24 级"},
+  {id:6,title:"大学英语四级真题（2023.6—2025.6）",cat:"英语",edition:"2025 版",pub:"上海交通大学出版社",price:10,orig:null,refOn:65.80,cond:"八成新",note:"有笔记",attach:"含答案解析册",col:"外国语学院",img:IMG.cet4,
+   desc:"四级真题，做了前六套，答案册还在，10 元，图书馆一层。",seller:"周同学 · 24 级"},
+  {id:7,title:"数据结构（C 语言版）",cat:"计算机",edition:"2007 年版",pub:"清华大学出版社",price:16,orig:null,refOn:null,cond:"九成新",note:"笔记少",attach:"无",col:"数学与信息工程学院",img:IMG.ds,
+   desc:"数据结构严蔚敏，九成新，树那一章做了点批注，16。",seller:"吴同学 · 23 级"},
+  {id:8,title:"数字电子技术基础 第 6 版",cat:"物理",edition:"第 6 版",pub:"高等教育出版社",price:14,orig:null,refOn:46.24,cond:"八成新",note:"有划线",attach:"无",col:"物理与电子工程学院",img:IMG.shudian,
+   desc:"数电第六版阎石的，八成新，重点章节画了线，14 元。",seller:"郑同学 · 23 级"},
+  {id:9,title:"思想道德与法治（2023 年版）",cat:"思政",edition:"2023 年版",pub:"高等教育出版社",price:6,orig:null,refOn:28.80,cond:"九成新",note:"无笔记",attach:"无",col:"马克思主义学院",img:IMG.sixiu,
+   desc:"思修 2023 版，几乎全新，没写字，6 块。",seller:"冯同学 · 24 级"},
+  {id:10,title:"马克思主义基本原理（2023 年版）",cat:"思政",edition:"2023 年版",pub:"高等教育出版社",price:7,orig:null,refOn:25.80,cond:"七成新",note:"有划线",attach:"无",col:"马克思主义学院",img:IMG.mayuan,
+   desc:"马原 2023 版，七成新，画了些线，考试重点都标出来了，7 元。",seller:"杨同学 · 23 级"}
+];
+
+var WEEKS  = ["W1","W2","W3","W4","W5","W6","W7","W8"];
+var D_TEXT = [22.4,21.8,20.6,19.9,20.3,18.7,18.2,17.6];
+var D_TOOL = [15.2,14.6,14.9,13.8,13.2,13.6,12.9,12.4];
+var D_MID  = [24,23.5,23,22,22,21,20.5,20];
+var D_VOL  = [7,10,9,13,11,15,12,15];
+var CMP = [
+  {name:"高等数学 七版上",on:42.58,in:20},
+  {name:"概率论 五版",on:43.69,in:15},
+  {name:"数字电子 六版",on:46.24,in:14},
+  {name:"思修 2023",on:28.80,in:6},
+  {name:"马原 2023",on:25.80,in:7}
+];
+var D_CAT = {
+  "数学":   [24.0,23.4,22.1,21.0,21.6,19.8,19.2,18.6],
+  "计算机": [21.5,21.0,20.2,19.6,20.0,18.4,18.0,17.2],
+  "英语":   [13.0,12.6,12.9,12.0,11.6,12.2,11.4,10.8],
+  "思政":   [8.5,8.2,8.0,7.4,7.2,7.6,7.0,6.8]
+};
+var LIFE = [
+  {k:"新书定价",v:51.80,s:"书店"},
+  {k:"一传",v:20,s:"九成新"},
+  {k:"二传",v:14,s:"八成新"},
+  {k:"三传",v:9,s:"七成新"},
+  {k:"回收摊",v:5,s:"2–8 元/本"}
+];
+var D_CUM  = [7,17,26,39,50,65,77,92];
+var D_STOCK= [34,38,41,45,43,48,46,50];
+var D_DIS_IN = [42,41,39,38,39,37,36,34];
+var CASES = [
+  {id:"T1",n:"正常发布",ok:1,r:"通过，attachment 为 null"},
+  {id:"T2",n:"缺字段发布",ok:1,r:"通过，提示补充书名价格"},
+  {id:"T3",n:"口语检索",ok:1,r:"通过，返回 2 条"},
+  {id:"T4",n:"无结果检索",ok:1,r:"通过，提示暂无并推荐"},
+  {id:"T5",n:"单本问答",ok:1,r:"通过，依据字段回答"},
+  {id:"T6",n:"超长输入",ok:1,r:"通过，响应 3.4 秒"},
+  {id:"T7",n:"格式异常",ok:1,r:"通过，重试成功"},
+  {id:"T8",n:"价格异常",ok:0,r:"失败，写入 -5"},
+  {id:"T9",n:"并发生成",ok:1,r:"通过，两条记录正确"},
+  {id:"T10",n:"弱网检索",ok:0,r:"失败，超时无提示"},
+  {id:"T11",n:"敏感信息",ok:1,r:"通过，手机号脱敏"},
+  {id:"T12",n:"合规标识",ok:1,r:"通过，显示 AI 整理提示"}
+];
+var QA = [
+  {k:"字段抽取完整率",v:91.7},
+  {k:"用例通过率",v:83.3},
+  {k:"成色判断一致",v:83.3},
+  {k:"追问与字段一致",v:96.7}
+];
+var RT = [
+  {k:"平均响应",v:2.6,t:0},
+  {k:"最慢（T6 超长输入）",v:3.4,t:0},
+  {k:"需求上限（3.3 节）",v:5.0,t:1},
+  {k:"模型超时降级阈值",v:15,t:1}
+];
+var FEAT = [
+  {k:"v0.1",v:1,n:"信息发布"},
+  {k:"v0.2",v:2,n:"字段抽取"},
+  {k:"v0.3",v:3,n:"口语检索"},
+  {k:"v0.4",v:4,n:"单本追问"}
+];
+var D_DIS_ON = [82,81,83,80,80,79,78,77];
+var COND   = [
+  {name:"九成新",v:38,color:"#1f3d34"},
+  {name:"八成新",v:32,color:"#3d6255"},
+  {name:"七成新",v:21,color:"#7d9483"},
+  {name:"近全新",v:9,color:"#c4552f"}
+];
+var COLLEGES = [
+  {name:"数学与信息工程学院",v:26},
+  {name:"物理与电子工程学院",v:17},
+  {name:"电气工程学院",v:14},
+  {name:"外国语学院",v:11},
+  {name:"马克思主义学院",v:8},
+  {name:"其他学院",v:16}
+];
+
+/* ================= 工具 ================= */
+function el(tag,attrs,text){
+  var n=document.createElementNS("http://www.w3.org/2000/svg",tag);
+  for(var k in attrs) n.setAttribute(k,attrs[k]);
+  if(text!==undefined) n.textContent=text;
+  return n;
+}
+var tip=document.getElementById("tip");
+function showTip(e,html){
+  tip.innerHTML=html; tip.classList.add("on");
+  tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY-34)+"px";
+}
+function hideTip(){tip.classList.remove("on");}
+
+/* ================= 对比条形图 ================= */
+(function(){
+  var svg=document.getElementById("cmpChart");
+  var W=760,H=330,L=118,R=56,T=16,B=34;
+  var iw=W-L-R, ih=H-T-B, max=50, rh=ih/CMP.length;
+  for(var v=0;v<=max;v+=10){
+    var xx=L+iw*v/max;
+    svg.appendChild(el("line",{x1:xx,y1:T,x2:xx,y2:H-B,class:"gridline"}));
+    svg.appendChild(el("text",{x:xx,y:H-12,"text-anchor":"middle",class:"axis-t"},v));
+  }
+  CMP.forEach(function(d,i){
+    var y0=T+i*rh+rh*0.16, bh=rh*0.28;
+    svg.appendChild(el("text",{x:L-12,y:y0+bh+10,"text-anchor":"end",class:"axis-t"},d.name));
+    var w1=iw*d.on/max, w2=iw*d.in/max;
+    var b1=el("rect",{x:L,y:y0,width:Math.max(w1,2),height:bh,rx:3,fill:"#b9c8bd"});
+    b1.style.cursor="pointer";
+    b1.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.name+"</b><br>平台在售 ¥"+d.on.toFixed(2));});
+    b1.addEventListener("mouseleave",hideTip);
+    svg.appendChild(b1);
+    svg.appendChild(el("text",{x:L+w1+6,y:y0+bh-2,class:"axis-t"},"¥"+d.on.toFixed(1)));
+    var b2=el("rect",{x:L,y:y0+bh+3,width:Math.max(w2,2),height:bh,rx:3,fill:"#c4552f"});
+    b2.style.cursor="pointer";
+    b2.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.name+"</b><br>校内面交 ¥"+d.in+"（约 "+(d.in/d.on*10).toFixed(1)+" 折）");});
+    b2.addEventListener("mouseleave",hideTip);
+    svg.appendChild(b2);
+    svg.appendChild(el("text",{x:L+w2+6,y:y0+bh*2+1,class:"axis-t",fill:"#c4552f"},"¥"+d.in));
+  });
+})();
+
+/* ================= 折线图 ================= */
+(function(){
+  var svg=document.getElementById("lineChart");
+  var W=760,H=320,L=46,R=14,T=18,B=34;
+  var iw=W-L-R, ih=H-T-B, max=28;
+  var x=function(i){return L+iw*i/(WEEKS.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=7){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    svg.appendChild(el("text",{x:L-10,y:y(v)+4,"text-anchor":"end",class:"axis-t"},v));
+  }
+  WEEKS.forEach(function(w,i){svg.appendChild(el("text",{x:x(i),y:H-12,"text-anchor":"middle",class:"axis-t"},w));});
+  function path(data){return data.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);}).join(" ");}
+  svg.appendChild(el("path",{d:path(D_TEXT)+" L"+x(7)+" "+(T+ih)+" L"+x(0)+" "+(T+ih)+" Z",fill:"rgba(31,61,52,.06)"}));
+  svg.appendChild(el("path",{d:path(D_MID),fill:"none",stroke:"#b9c8bd","stroke-width":2,"stroke-dasharray":"5 5"}));
+  svg.appendChild(el("path",{d:path(D_TOOL),fill:"none",stroke:"#c4552f","stroke-width":2.4,"stroke-linejoin":"round"}));
+  svg.appendChild(el("path",{d:path(D_TEXT),fill:"none",stroke:"#1f3d34","stroke-width":2.8,"stroke-linejoin":"round"}));
+  function dots(data,name,color){
+    data.forEach(function(v,i){
+      var c=el("circle",{cx:x(i),cy:y(v),r:4,fill:"#fffdf8",stroke:color,"stroke-width":2.2});
+      c.style.cursor="pointer";
+      c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+" · "+name+"</b><br>成交均价 ¥"+v.toFixed(1));});
+      c.addEventListener("mouseleave",hideTip);
+      svg.appendChild(c);
+    });
+  }
+  dots(D_TEXT,"教材类","#1f3d34");
+  dots(D_TOOL,"工具书类","#c4552f");
+  D_MID.forEach(function(v,i){
+    var c=el("circle",{cx:x(i),cy:y(v),r:3,fill:"#b9c8bd"});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+"</b><br>在售中位价 ¥"+v);});
+    c.addEventListener("mouseleave",hideTip);
+    svg.appendChild(c);
+  });
+  svg.appendChild(el("text",{x:x(7)-4,y:y(D_TEXT[7])-12,"text-anchor":"end",class:"axis-t",fill:"#1f3d34"},"¥17.6"));
+  svg.appendChild(el("text",{x:x(7)-4,y:y(D_TOOL[7])+18,"text-anchor":"end",class:"axis-t",fill:"#c4552f"},"¥12.4"));
+})();
+
+/* ================= 分品类折线 ================= */
+(function(){
+  var svg=document.getElementById("catChart");
+  var W=760,H=330,L=46,R=76,T=20,B=40;
+  var iw=W-L-R, ih=H-T-B, max=28;
+  var x=function(i){return L+iw*i/(WEEKS.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=7){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    svg.appendChild(el("text",{x:L-10,y:y(v)+4,"text-anchor":"end",class:"axis-t"},v));
+  }
+  WEEKS.forEach(function(w,i){svg.appendChild(el("text",{x:x(i),y:H-14,"text-anchor":"middle",class:"axis-t"},w));});
+  var SER=[
+    {n:"数学",d:D_CAT["数学"],c:"#1f3d34",w:2.8},
+    {n:"计算机",d:D_CAT["计算机"],c:"#c4552f",w:2.4},
+    {n:"英语",d:D_CAT["英语"],c:"#3d6255",w:2.2},
+    {n:"思政",d:D_CAT["思政"],c:"#b9c8bd",w:2.2}
+  ];
+  function path(d){return d.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);}).join(" ");}
+  SER.slice().reverse().forEach(function(s){
+    svg.appendChild(el("path",{d:path(s.d),fill:"none",stroke:s.c,"stroke-width":s.w,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  });
+  SER.forEach(function(s){
+    s.d.forEach(function(v,i){
+      var c=el("circle",{cx:x(i),cy:y(v),r:3.4,fill:"#fffdf8",stroke:s.c,"stroke-width":2});
+      c.style.cursor="pointer";
+      c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+" · "+s.n+"</b><br>成交均价 ¥"+v.toFixed(1));});
+      c.addEventListener("mouseleave",hideTip);
+      svg.appendChild(c);
+    });
+    svg.appendChild(el("text",{x:x(7)+8,y:y(s.d[7])+4,class:"axis-t",fill:s.c},s.n+" ¥"+s.d[7].toFixed(1)));
+  });
+})();
+
+/* ================= 一本书的一生 ================= */
+(function(){
+  var svg=document.getElementById("lifeChart");
+  var W=760,H=320,L=56,R=96,T=26,B=52;
+  var iw=W-L-R, ih=H-T-B, max=55;
+  var x=function(i){return L+iw*i/(LIFE.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=11){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    svg.appendChild(el("text",{x:L-10,y:y(v)+4,"text-anchor":"end",class:"axis-t"},"¥"+v));
+  }
+  function path(){return LIFE.map(function(d,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(d.v).toFixed(1);}).join(" ");}
+  svg.appendChild(el("path",{d:path()+" L"+x(LIFE.length-1)+" "+(T+ih)+" L"+x(0)+" "+(T+ih)+" Z",fill:"rgba(196,85,47,.08)"}));
+  svg.appendChild(el("path",{d:path(),fill:"none",stroke:"#c4552f","stroke-width":2.8,"stroke-linejoin":"round","stroke-linecap":"round"}));
+  LIFE.forEach(function(d,i){
+    var c=el("circle",{cx:x(i),cy:y(d.v),r:5,fill:"#fffdf8",stroke:"#c4552f","stroke-width":2.4});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.k+"（"+d.s+"）</b><br>¥"+d.v.toFixed(2));});
+    c.addEventListener("mouseleave",hideTip);
+    svg.appendChild(c);
+    var lab=i===0?"¥"+d.v.toFixed(2):"¥"+d.v.toFixed(0);
+    svg.appendChild(el("text",{x:i===0?x(i)+12:x(i),y:i===0?y(d.v)-10:y(d.v)-13,"text-anchor":i===0?"start":"middle",class:"axis-t",fill:"#c4552f"},lab));
+    svg.appendChild(el("text",{x:x(i),y:H-28,"text-anchor":i===0?"start":(i===LIFE.length-1?"end":"middle"),class:"axis-t"},d.k));
+    svg.appendChild(el("text",{x:x(i),y:H-12,"text-anchor":i===0?"start":(i===LIFE.length-1?"end":"middle"),class:"axis-t",fill:"#8b8578"},d.s));
+  });
+  LIFE.forEach(function(d,i){
+    if(i===0) return;
+    var drop=(d.v/LIFE[i-1].v-1)*100;
+    var mx=(x(i)+x(i-1))/2, my=(y(d.v)+y(LIFE[i-1].v))/2+16;
+    svg.appendChild(el("rect",{x:mx-20,y:my-13,width:40,height:18,rx:9,fill:"#fffdf8"}));
+    svg.appendChild(el("text",{x:mx,y:my,"text-anchor":"middle",class:"axis-t",fill:"#1f3d34"},"−"+Math.abs(drop).toFixed(0)+"%"));
+  });
+  svg.appendChild(el("text",{x:x(LIFE.length-1)+14,y:y(5)-8,class:"axis-t",fill:"#c4552f"},"≈ 原价"));
+  svg.appendChild(el("text",{x:x(LIFE.length-1)+14,y:y(5)+8,class:"axis-t",fill:"#c4552f"},"的 1/10"));
+})();
+
+/* ================= 累计成交折线 ================= */
+(function(){
+  var svg=document.getElementById("cumChart");
+  var W=420,H=300,L=36,R=12,T=18,B=30;
+  var iw=W-L-R, ih=H-T-B, max=100;
+  var x=function(i){return L+iw*i/(WEEKS.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=25){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    svg.appendChild(el("text",{x:L-8,y:y(v)+4,"text-anchor":"end",class:"axis-t"},v));
+  }
+  function path(d){return d.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);}).join(" ");}
+  svg.appendChild(el("path",{d:path(D_CUM)+" L"+x(7)+" "+(T+ih)+" L"+x(0)+" "+(T+ih)+" Z",fill:"rgba(31,61,52,.07)"}));
+  svg.appendChild(el("path",{d:path(D_CUM),fill:"none",stroke:"#1f3d34","stroke-width":2.6,"stroke-linejoin":"round"}));
+  svg.appendChild(el("path",{d:path(D_STOCK),fill:"none",stroke:"#c4552f","stroke-width":2,"stroke-dasharray":"5 4"}));
+  D_CUM.forEach(function(v,i){
+    var c=el("circle",{cx:x(i),cy:y(v),r:3.6,fill:"#fffdf8",stroke:"#1f3d34","stroke-width":2});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+"</b><br>累计成交 "+v+" 单<br>当周在售 "+D_STOCK[i]+" 本");});
+    c.addEventListener("mouseleave",hideTip);
+    svg.appendChild(c);
+    svg.appendChild(el("text",{x:x(i),y:H-10,"text-anchor":"middle",class:"axis-t"},WEEKS[i]));
+  });
+  svg.appendChild(el("text",{x:x(7)-4,y:y(92)-10,"text-anchor":"end",class:"axis-t",fill:"#1f3d34"},"92 单"));
+})();
+
+/* ================= 折扣率折线 ================= */
+(function(){
+  var svg=document.getElementById("discChart");
+  var W=420,H=300,L=36,R=12,T=18,B=30;
+  var iw=W-L-R, ih=H-T-B, max=90;
+  var x=function(i){return L+iw*i/(WEEKS.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=30){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    if(v>0) svg.appendChild(el("text",{x:L-8,y:y(v)+4,"text-anchor":"end",class:"axis-t"},v+"%"));
+  }
+  function path(d){return d.map(function(v,i){return (i?"L":"M")+x(i).toFixed(1)+" "+y(v).toFixed(1);}).join(" ");}
+  var G=ih*0.2;
+  svg.appendChild(el("path",{d:path(D_DIS_ON)+" L"+x(7)+" "+(y(0)+G*0)+" L"+x(0)+" "+y(0)+" Z",fill:"rgba(185,200,189,.18)"}));
+  svg.appendChild(el("path",{d:path(D_DIS_ON),fill:"none",stroke:"#b9c8bd","stroke-width":2.4,"stroke-linejoin":"round"}));
+  svg.appendChild(el("path",{d:path(D_DIS_IN),fill:"none",stroke:"#1f3d34","stroke-width":2.6,"stroke-linejoin":"round"}));
+  function dots(d,color,label){
+    d.forEach(function(v,i){
+      var c=el("circle",{cx:x(i),cy:y(v),r:3.4,fill:"#fffdf8",stroke:color,"stroke-width":2});
+      c.style.cursor="pointer";
+      c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+" · "+label+"</b><br>约为新书定价的 "+v+"%");});
+      c.addEventListener("mouseleave",hideTip);
+      svg.appendChild(c);
+      svg.appendChild(el("text",{x:x(i),y:H-7,"text-anchor":"middle",class:"axis-t"},WEEKS[i]));
+    });
+  }
+  dots(D_DIS_ON,"#a9bcb0","平台价");
+  dots(D_DIS_IN,"#1f3d34","校内价");
+  svg.appendChild(el("text",{x:x(7)-4,y:y(D_DIS_IN[7])+16,"text-anchor":"end",class:"axis-t",fill:"#1f3d34"},"34%"));
+  svg.appendChild(el("text",{x:x(7)-4,y:y(D_DIS_ON[7])-8,"text-anchor":"end",class:"axis-t",fill:"#8b8578"},"77%"));
+})();
+
+/* ================= 柱状图 ================= */
+(function(){
+  var svg=document.getElementById("barChart");
+  var W=420,H=300,L=34,R=10,T=16,B=30;
+  var iw=W-L-R, ih=H-T-B, max=16, bw=iw/WEEKS.length*0.56;
+  for(var v=0;v<=max;v+=4){
+    var yy=T+ih-ih*v/max;
+    svg.appendChild(el("line",{x1:L,y1:yy,x2:W-R,y2:yy,class:"gridline"}));
+    svg.appendChild(el("text",{x:L-8,y:yy+4,"text-anchor":"end",class:"axis-t"},v));
+  }
+  D_VOL.forEach(function(v,i){
+    var cx=L+iw*(i+0.5)/WEEKS.length, h=ih*v/max;
+    var r=el("rect",{x:cx-bw/2,y:T+ih-h,width:bw,height:h,rx:4,fill:i===7?"#c4552f":"#1f3d34",opacity:i===7?1:.82});
+    r.style.cursor="pointer";
+    r.addEventListener("mouseenter",function(e){showTip(e,"<b>"+WEEKS[i]+"</b><br>成交 "+v+" 单");});
+    r.addEventListener("mouseleave",hideTip);
+    svg.appendChild(r);
+    svg.appendChild(el("text",{x:cx,y:T+ih-h-7,"text-anchor":"middle",class:"axis-t"},v));
+    svg.appendChild(el("text",{x:cx,y:H-10,"text-anchor":"middle",class:"axis-t"},WEEKS[i]));
+  });
+})();
+
+/* ================= 环形图 ================= */
+(function(){
+  var svg=document.getElementById("donut");
+  var cx=150,cy=150,r=92,sw=30,C=2*Math.PI*r,start=-90;
+  COND.forEach(function(d){
+    var len=C*d.v/100;
+    var arc=el("circle",{cx:cx,cy:cy,r:r,fill:"none",stroke:d.color,"stroke-width":sw,
+      "stroke-dasharray":len+" "+(C-len),"stroke-dashoffset":-C*start/360,transform:"rotate(-90 "+cx+" "+cy+")"});
+    arc.style.cursor="pointer";
+    arc.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.name+"</b><br>"+d.v+" 单 · 占比 "+d.v+"%");});
+    arc.addEventListener("mouseleave",hideTip);
+    svg.appendChild(arc);
+    start+=360*d.v/100;
+  });
+  svg.appendChild(el("text",{x:cx,y:cy-4,"text-anchor":"middle",style:"font-family:'Noto Serif SC',serif;font-size:30px;fill:#1f3d34"},"92"));
+  svg.appendChild(el("text",{x:cx,y:cy+20,"text-anchor":"middle",class:"axis-t"},"单成交"));
+  COND.forEach(function(d,i){
+    var gx=26+(i%2)*140, gy=278+Math.floor(i/2)*22;
+    svg.appendChild(el("circle",{cx:gx,cy:gy-3,r:4,fill:d.color}));
+    svg.appendChild(el("text",{x:gx+10,y:gy,class:"axis-t"},d.name+" "+d.v+"%"));
+  });
+})();
+
+/* ================= 横向条形 ================= */
+(function(){
+  var svg=document.getElementById("hbar");
+  var W=760,H=300,L=150,R=40,T=14,B=20;
+  var iw=W-L-R, max=28, rh=(H-T-B)/COLLEGES.length;
+  for(var v=0;v<=max;v+=7){
+    var xx=L+iw*v/max;
+    svg.appendChild(el("line",{x1:xx,y1:T,x2:xx,y2:H-B,class:"gridline"}));
+    svg.appendChild(el("text",{x:xx,y:H-4,"text-anchor":"middle",class:"axis-t"},v));
+  }
+  COLLEGES.forEach(function(d,i){
+    var y=T+i*rh+rh*0.22, bh=rh*0.56, w=iw*d.v/max;
+    svg.appendChild(el("text",{x:L-12,y:y+bh/2+4,"text-anchor":"end",class:"axis-t"},d.name));
+    var r=el("rect",{x:L,y:y,width:Math.max(w,2),height:bh,rx:bh/2,fill:i===0?"#c4552f":"#1f3d34",opacity:i===0?1:.78});
+    r.style.cursor="pointer";
+    r.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.name+"</b><br>成交 "+d.v+" 单 · 占比 "+(d.v/92*100).toFixed(1)+"%");});
+    r.addEventListener("mouseleave",hideTip);
+    svg.appendChild(r);
+    svg.appendChild(el("text",{x:L+w+8,y:y+bh/2+4,class:"axis-t"},d.v));
+  });
+})();
+
+/* ================= 书目 ================= */
+var grid=document.getElementById("bookGrid");
+var state={cat:"全部",sort:"default"};
+
+function renderBooks(){
+  var list=BOOKS.filter(function(b){return state.cat==="全部"||b.cat===state.cat;});
+  if(state.sort==="priceAsc") list.sort(function(a,b){return a.price-b.price;});
+  if(state.sort==="priceDesc") list.sort(function(a,b){return b.price-a.price;});
+  grid.innerHTML=list.map(function(b){
+    var pr = b.orig ? '<s>定价 ¥'+b.orig.toFixed(2)+'</s><em>'+(b.price/b.orig*10).toFixed(1)+' 折</em>'
+           : (b.refOn ? '<s>平台 ¥'+b.refOn.toFixed(2)+'</s>' : '<em>校内面交</em>');
+    return '<div class="book" data-id="'+b.id+'">'
+      +'<div class="cov"><img src="'+b.img+'" alt="'+b.title+' 书封" loading="lazy"></div>'
+      +'<h4>'+b.title+'</h4>'
+      +'<div class="meta">'+b.cond+' · '+b.note+'</div>'
+      +'<div class="price"><b>¥'+b.price+'</b>'+pr+'</div>'
+      +'<div class="tag">'+b.cat+'</div>'
+      +'</div>';
+  }).join("");
+  Array.prototype.forEach.call(grid.querySelectorAll(".book"),function(n){
+    n.addEventListener("click",function(){openBook(+n.dataset.id);});
+  });
+}
+
+document.getElementById("filters").addEventListener("click",function(e){
+  var t=e.target.closest(".chip"); if(!t) return;
+  Array.prototype.forEach.call(this.querySelectorAll(".chip"),function(c){c.classList.remove("on");});
+  t.classList.add("on"); state.cat=t.dataset.cat; renderBooks();
+});
+document.getElementById("sort").addEventListener("change",function(){state.sort=this.value; renderBooks();});
+
+/* ================= 详情 ================= */
+var mask=document.getElementById("mask"), sheet=document.getElementById("sheet");
+function openBook(id){
+  var b=BOOKS.filter(function(x){return x.id===id;})[0]; if(!b) return;
+  var priceLine = '¥'+b.price + (b.orig ? '<span>定价 ¥'+b.orig.toFixed(2)+' · '+(b.price/b.orig*10).toFixed(1)+' 折</span>'
+                                : (b.refOn ? '<span>平台在售 ¥'+b.refOn.toFixed(2)+'</span>' : '<span>校内面交</span>'));
+  sheet.innerHTML=
+    '<div class="top">'
+      +'<img class="mini" src="'+b.img+'" alt="'+b.title+' 书封">'
+      +'<div style="flex:1">'
+        +'<h3>'+b.title+'</h3>'
+        +'<div class="mk">'+b.pub+' · '+b.edition+' · '+b.col+'</div>'
+        +'<div class="big">'+priceLine+'</div>'
+      +'</div>'
+      +'<button class="close" onclick="closeBook()">✕</button>'
+    +'</div>'
+    +'<h5>卖家原话</h5>'
+    +'<div class="quote">“'+b.desc+'”</div>'
+    +'<h5>系统抽取的字段</h5>'
+    +'<table class="fields">'
+      +'<tr><td>书名</td><td>'+b.title+'</td></tr>'
+      +'<tr><td>课程</td><td>'+b.cat+'</td></tr>'
+      +'<tr><td>版次</td><td>'+b.edition+'</td></tr>'
+      +'<tr><td>出版社</td><td>'+b.pub+'</td></tr>'
+      +'<tr><td>成色</td><td>'+b.cond+'</td></tr>'
+      +'<tr><td>笔迹</td><td>'+b.note+'</td></tr>'
+      +'<tr><td>价格</td><td>¥'+b.price+'（卖家标价）</td></tr>'
+      +'<tr><td>附件</td><td>'+b.attach+'</td></tr>'
+    +'</table>'
+    +'<div class="warn">书封为正版教材封面图；定价与平台价来自公开页面（见页脚来源）。字段由大模型从一句话描述中抽取，抽不到的项统一记为“未说明”，不推测、不补全。卖家：'+b.seller+'。议价与下单功能未开放。</div>';
+  mask.classList.add("on");
+}
+function closeBook(){mask.classList.remove("on");}
+mask.addEventListener("click",function(e){if(e.target===mask) closeBook();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape") closeBook();});
+
+renderBooks();
+/* ================= 用例矩阵 ================= */
+(function(){
+  var svg=document.getElementById("caseDots");
+  var narrow=window.innerWidth<700;
+  var cols=narrow?3:6, rows=Math.ceil(CASES.length/cols);
+  var W=narrow?420:760, H=narrow?(rows*118+22):250, L=12, R=12, T=14;
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  var cw=(W-L-R)/cols, chh=104, gap=narrow?8:10;
+  CASES.forEach(function(c,i){
+    var col=i%cols, row=Math.floor(i/cols);
+    var x=L+col*cw+gap/2, y=T+row*(chh+14), w=cw-gap, hgt=chh;
+    var g=el("rect",{x:x,y:y,width:w,height:hgt,rx:12,fill:"#fffdf8",stroke:c.ok?"#e3dbc9":"#e6c3b4","stroke-width":c.ok?1:1.4});
+    g.style.cursor="pointer";
+    g.addEventListener("mouseenter",function(e){showTip(e,"<b>"+c.id+"　"+c.n+"</b><br>"+c.r);});
+    g.addEventListener("mouseleave",hideTip);
+    svg.appendChild(g);
+    svg.appendChild(el("text",{x:x+13,y:y+28,class:"axis-t",style:"font-size:13px;fill:"+(c.ok?"#1f3d34":"#c4552f")+";font-family:'Noto Serif SC',serif;font-weight:600"},c.id));
+    svg.appendChild(el("circle",{cx:x+w-16,cy:y+22,r:5,fill:c.ok?"#3d6255":"#c4552f"}));
+    svg.appendChild(el("text",{x:x+13,y:y+56,class:"axis-t",style:"font-size:12px;fill:#2c5045"},c.n));
+    var res=c.ok?"通过":"失败";
+    svg.appendChild(el("text",{x:x+13,y:y+80,class:"axis-t",style:"font-size:11px;fill:"+(c.ok?"#7d9483":"#c4552f")},res));
+    var extra=c.r.replace(/^通过，?/,"").replace(/^失败，?/,"");
+    var tx=el("text",{x:x+13,y:y+96,class:"axis-t",style:"font-size:10.5px;fill:#a9a294"},extra);
+    svg.appendChild(tx);
+    if(tx.getComputedTextLength&&tx.getComputedTextLength()>w-22){tx.textContent=extra.slice(0,12)+"…";}
+  });
+})();
+
+/* ================= 质量指标 ================= */
+(function(){
+  var svg=document.getElementById("qaBars");
+  var W=420,H=300,L=112,R=44,T=24, ih=H-T-42, max=100, rh=ih/QA.length;
+  [0,50,100].forEach(function(v){
+    var xx=L+(W-L-R)*v/max;
+    svg.appendChild(el("line",{x1:xx,y1:T,x2:xx,y2:T+ih,class:"gridline"}));
+    svg.appendChild(el("text",{x:xx,y:H-24,"text-anchor":"middle",class:"axis-t"},v+"%"));
+  });
+  var ref=L+(W-L-R)*90/max;
+  svg.appendChild(el("line",{x1:ref,y1:T-6,x2:ref,y2:T+ih,"stroke-dasharray":"4 4",stroke:"#c4552f","stroke-width":1,opacity:.55}));
+  QA.forEach(function(d,i){
+    var y0=T+i*rh+rh*0.22, bh=rh*0.34, w=(W-L-R)*d.v/max;
+    svg.appendChild(el("text",{x:L-10,y:y0+bh-3,"text-anchor":"end",class:"axis-t"},d.k));
+    var r=el("rect",{x:L,y:y0,width:0,height:bh,rx:5,fill:i===0?"#c4552f":"#3d6255",opacity:i===0?1:.85});
+    r.style.cursor="pointer";
+    r.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.k+"</b><br>"+d.v+"%");});
+    r.addEventListener("mouseleave",hideTip);
+    svg.appendChild(r);
+    setTimeout(function(){r.setAttribute("width",Math.max(w,3));},60+i*40);
+    svg.appendChild(el("text",{x:L+w+8,y:y0+bh-4,class:"axis-t",fill:i===0?"#c4552f":"#1f3d34"},d.v+"%"));
+  });
+  svg.appendChild(el("text",{x:ref-4,y:T-10,"text-anchor":"end",class:"axis-t",fill:"#c4552f"},"90%"));
+})();
+
+/* ================= 响应时间 ================= */
+(function(){
+  var svg=document.getElementById("rtBars");
+  var W=420,H=300,L=132,R=16,T=26, ih=H-T-38, max=16, rh=ih/RT.length;
+  for(var v=0;v<=max;v+=4){
+    var xx=L+(W-L-R)*v/max;
+    svg.appendChild(el("line",{x1:xx,y1:T,x2:xx,y2:T+ih,class:"gridline"}));
+    svg.appendChild(el("text",{x:xx,y:H-14,"text-anchor":"middle",class:"axis-t"},v+"s"));
+  }
+  var l5=L+(W-L-R)*5/max;
+  svg.appendChild(el("line",{x1:l5,y1:T-8,x2:l5,y2:T+ih,"stroke-dasharray":"4 4",stroke:"#c4552f","stroke-width":1,opacity:.5}));
+  RT.forEach(function(d,i){
+    var y0=T+i*rh+rh*0.24, bh=rh*0.36, w=(W-L-R)*d.v/max;
+    svg.appendChild(el("text",{x:L-10,y:y0+bh-3,"text-anchor":"end",class:"axis-t"},d.k));
+    var r=el("rect",{x:L,y:y0,width:Math.max(w,3),height:bh,rx:5,fill:d.t?"#c9d3c9":(i===1?"#c4552f":"#1f3d34"),opacity:d.t?.9:1});
+    r.style.cursor="pointer";
+    r.addEventListener("mouseenter",function(e){showTip(e,"<b>"+d.k+"</b><br>"+d.v+" 秒"+(d.t?"（阈值，不是实测）":"（实测）"));});
+    r.addEventListener("mouseleave",hideTip);
+    svg.appendChild(r);
+    svg.appendChild(el("text",{x:L+w+8,y:y0+bh-4,class:"axis-t",fill:d.t?"#7d9483":"#1f3d34"},d.v+" s"));
+  });
+})();
+
+/* ================= 功能阶梯折线 ================= */
+(function(){
+  var svg=document.getElementById("featLine");
+  var W=760,H=280,L=150,R=120,T=26,B=54;
+  var iw=W-L-R, ih=H-T-B, max=6;
+  var x=function(i){return L+iw*i/(FEAT.length-1);};
+  var y=function(v){return T+ih-ih*v/max;};
+  for(var v=0;v<=max;v+=2){
+    svg.appendChild(el("line",{x1:L,y1:y(v),x2:W-R,y2:y(v),class:"gridline"}));
+    svg.appendChild(el("text",{x:L-12,y:y(v)+4,"text-anchor":"end",class:"axis-t"},v+" 项"));
+  }
+  var pts=[]; FEAT.forEach(function(d,i){pts.push([x(i),y(d.v)]);});
+  var d="M"+pts[0][0]+" "+pts[0][1];
+  for(var i=1;i<pts.length;i++){ d+=" L"+pts[i][0]+" "+pts[i-1][1]+" L"+pts[i][0]+" "+pts[i][1]; }
+  svg.appendChild(el("path",{d:d+" L"+x(FEAT.length-1)+" "+(T+ih)+" L"+x(0)+" "+(T+ih)+" Z",fill:"rgba(196,85,47,.07)"}));
+  svg.appendChild(el("path",{d:d,fill:"none",stroke:"#c4552f","stroke-width":2.8,"stroke-linejoin":"round"}));
+  FEAT.forEach(function(f,i){
+    var c=el("circle",{cx:x(i),cy:y(f.v),r:5,fill:"#fffdf8",stroke:"#c4552f","stroke-width":2.4});
+    c.style.cursor="pointer";
+    c.addEventListener("mouseenter",function(e){showTip(e,"<b>"+f.k+"</b><br>累计完成 "+f.v+" 项核心功能<br>本版新增："+f.n);});
+    c.addEventListener("mouseleave",hideTip);
+    svg.appendChild(c);
+    svg.appendChild(el("text",{x:x(i),y:y(f.v)-14,"text-anchor":"middle",class:"axis-t",fill:"#c4552f"},f.v+" 项"));
+    svg.appendChild(el("text",{x:x(i),y:H-30,"text-anchor":"middle",class:"axis-t"},f.k));
+    svg.appendChild(el("text",{x:x(i),y:H-13,"text-anchor":"middle",class:"axis-t",fill:"#8b8578"},f.n));
+  });
+  svg.appendChild(el("text",{x:x(FEAT.length-1)+16,y:y(4)+4,class:"axis-t",fill:"#7d9483"},"扩展 3 项："));
+  svg.appendChild(el("text",{x:x(FEAT.length-1)+16,y:y(4)+20,class:"axis-t",fill:"#7d9483"},"只留字段，"));
+  svg.appendChild(el("text",{x:x(FEAT.length-1)+16,y:y(4)+36,class:"axis-t",fill:"#7d9483"},"界面未开放"));
+})();
+
+</script>
+</body>
+</html>
